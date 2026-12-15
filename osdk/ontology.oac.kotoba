@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-sentei
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.senteipruningcouncil.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-sentei")
+  (:iri-base "https://itonami.cloud/ns/sentei-pruning-council#")
+
+  (class :sentei-pruning-council/PruningBranch
+    (:extends [:kotoba/Resource])
+    (:implements [:sentei-pruning-council/DomainGovernedArtifact])
+    (:primary-key :sentei-pruning-council/branchId)
+    (:required [:sentei-pruning-council/branchId :sentei-pruning-council/manifestTimestamp :sentei-pruning-council/growthPath :sentei-pruning-council/charterCompliant :sentei-pruning-council/violationScore :sentei-pruning-council/datomId])
+    (:invariant "A branch must have manifested on the Datom log before any prune may be proposed; prior restraint is forbidden.")
+    (:meaning "manifested-organism-branch"))
+
+  (class :sentei-pruning-council/CouncilVote
+    (:extends [:kotoba/Resource])
+    (:implements [:sentei-pruning-council/DomainGovernedArtifact])
+    (:primary-key :sentei-pruning-council/voteId)
+    (:required [:sentei-pruning-council/voteId :sentei-pruning-council/memberId :sentei-pruning-council/voteTimestamp :sentei-pruning-council/voteChoice :sentei-pruning-council/signatureHash :sentei-pruning-council/pruneId])
+    (:invariant "Every vote must carry a valid member signature; no vote may be cast without Council/member authority.")
+    (:meaning "governance-authority-signal"))
+
+  (class :sentei-pruning-council/PruneRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:sentei-pruning-council/DomainGovernedArtifact])
+    (:primary-key :sentei-pruning-council/pruneId)
+    (:required [:sentei-pruning-council/pruneId :sentei-pruning-council/pruneTimestamp :sentei-pruning-council/reversible :sentei-pruning-council/signedBy :sentei-pruning-council/historyPreserved :sentei-pruning-council/branchId])
+    (:invariant "A prune record must be signed, voted, and reversible; history is never deleted (非終末論).")
+    (:meaning "reversible-pruning-action"))
+
+  (class :sentei-pruning-council/RegraftRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:sentei-pruning-council/DomainGovernedArtifact])
+    (:primary-key :sentei-pruning-council/regraftId)
+    (:required [:sentei-pruning-council/regraftId :sentei-pruning-council/originalPruneId :sentei-pruning-council/regraftTimestamp :sentei-pruning-council/healedBy :sentei-pruning-council/restored :sentei-pruning-council/pruneId])
+    (:invariant "A regraft may only reference an existing prune record and must restore the branch without data loss.")
+    (:meaning "healing-action"))
+
+  (class :sentei-pruning-council/CharterRule
+    (:extends [:kotoba/Resource])
+    (:implements [:sentei-pruning-council/DomainGovernedArtifact])
+    (:primary-key :sentei-pruning-council/ruleId)
+    (:required [:sentei-pruning-council/ruleId :sentei-pruning-council/ruleText :sentei-pruning-council/severityWeight :sentei-pruning-council/active :sentei-pruning-council/lastModified :sentei-pruning-council/branchId])
+    (:invariant "Charter rules define the boundary of permissible growth; only rules in force may score violations.")
+    (:meaning "governance-constraint"))
+
+  (class :sentei-pruning-council/DatomEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:sentei-pruning-council/DomainGovernedArtifact])
+    (:primary-key :sentei-pruning-council/datomId)
+    (:required [:sentei-pruning-council/datomId :sentei-pruning-council/subject :sentei-pruning-council/predicate :sentei-pruning-council/value :sentei-pruning-council/appendedAt])
+    (:invariant "Datom entries are append-only; no entry may be modified or deleted once appended.")
+    (:meaning "append-only-fact-log"))
+
+  (relation :sentei-pruning-council/branchHasPrune
+    (:from :sentei-pruning-council/PruningBranch)
+    (:to :sentei-pruning-council/PruneRecord)
+    (:foreign-key :sentei-pruning-council/branchId))
+
+  (relation :sentei-pruning-council/pruneHasVote
+    (:from :sentei-pruning-council/PruneRecord)
+    (:to :sentei-pruning-council/CouncilVote)
+    (:foreign-key :sentei-pruning-council/pruneId))
+
+  (relation :sentei-pruning-council/pruneHealedByRegraft
+    (:from :sentei-pruning-council/PruneRecord)
+    (:to :sentei-pruning-council/RegraftRecord)
+    (:foreign-key :sentei-pruning-council/pruneId))
+
+  (relation :sentei-pruning-council/branchViolatesRule
+    (:from :sentei-pruning-council/PruningBranch)
+    (:to :sentei-pruning-council/CharterRule)
+    (:foreign-key :sentei-pruning-council/branchId))
+
+  (relation :sentei-pruning-council/datomManifestsBranch
+    (:from :sentei-pruning-council/DatomEntry)
+    (:to :sentei-pruning-council/PruningBranch)
+    (:foreign-key :sentei-pruning-council/datomId))
+
+  (action :sentei-pruning-council/propose-prune
+    (:target :sentei-pruning-council/PruneRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Council members propose a signed, reversible prune against a charter-violating branch after it has manifested."))
+
+  (action :sentei-pruning-council/cast-vote
+    (:target :sentei-pruning-council/CouncilVote)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "A Council member casts a signed vote to approve or reject a proposed prune."))
+
+  (action :sentei-pruning-council/execute-regraft
+    (:target :sentei-pruning-council/RegraftRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Heals a mistaken prune by regrafting the branch back, preserving the full history (非終末論)."))
+
+  (action :sentei-pruning-council/update-charter-rule
+    (:target :sentei-pruning-council/CharterRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Modifies the severity weight or activation status of a charter rule."))
+
+  (action :sentei-pruning-council/append-datom
+    (:target :sentei-pruning-council/DatomEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new fact to the append-only Datom log, potentially manifesting a new branch."))
+
+)
