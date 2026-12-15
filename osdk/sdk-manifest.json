@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-sentei-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiSentei",
+  "ontologySha256": "209090dc76a28c56a840fc37ae03f9b743c03da86cfa18e0e9f73c9ca3c2b50e",
+  "ontologyMetadataSha256": "695aae904cfe4d1e11bcf58376285ab2a6678aa1ca1709da2690c7baab4e3508",
+  "sdkTreeSha256": "4418faeacd637cc30d6d3d26cffa1e43a31d6905e6ec991c9c20d3b0c068049a",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ea3f4db376aa1dfb58d412a27b2314a16034788bf23c17c2135855992c922125"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "01dd8691c45188084d740b729b81ae77091861297491b8a327ad9a5d571b8b4b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "6d4907cf176008244ff8951a4ea79029d544a4f345a8f13ff34016f91b661526"
+    },
+    {
+      "path": "sdk/ontology/actions/appendDatom.ts",
+      "sha256": "d1de20d2c0fdda5eeac62fb129842eb33c9f20554825c53e9981aed1695f701c"
+    },
+    {
+      "path": "sdk/ontology/actions/castVote.ts",
+      "sha256": "e803ccd10cefa365ee59a2a432d4b8e9e34de5ebb2b09ae2a0afe28561380c28"
+    },
+    {
+      "path": "sdk/ontology/actions/executeRegraft.ts",
+      "sha256": "c1b73da8a31ff8739da6cdf1e38f1fb4811f067be1e5ed13ed50dd8cfda0c694"
+    },
+    {
+      "path": "sdk/ontology/actions/proposePrune.ts",
+      "sha256": "3fe34b2f5c87925fe846c40e8615deac417c71fd7e18f921ec4fe084b9f0734e"
+    },
+    {
+      "path": "sdk/ontology/actions/updateCharterRule.ts",
+      "sha256": "256df431c9e45f6eebd9b7fe7f6be99d91de897defb12c0f7ce87faa95f2ad2e"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "6ad2833ce256c6d642a04376aa95b9ef78e28c5d38d1633421be2f1a2583cdd6"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "f612eaf5346a6c99cede453911783e8a8ae09644cd5f916fe65f7b3641a1d02b"
+    },
+    {
+      "path": "sdk/ontology/objects/CharterRule.ts",
+      "sha256": "e6367f65301b70d18311fad67ad35cea2fc97dcfdc805952d4639e4e3ee69306"
+    },
+    {
+      "path": "sdk/ontology/objects/CouncilVote.ts",
+      "sha256": "71f62c2329c90cbb08cd484b271059550fe6cabc535cf424916d389acacec51e"
+    },
+    {
+      "path": "sdk/ontology/objects/DatomEntry.ts",
+      "sha256": "f7af5eb14ee5ae65b19b1d9ac58360c3fd8cadd771a66c8e509c29c707d008f1"
+    },
+    {
+      "path": "sdk/ontology/objects/PruneRecord.ts",
+      "sha256": "85a9207c54e4cd4bd5ab0cb4ff2b86365f550a77cb6e29f923501cdbddc05c7a"
+    },
+    {
+      "path": "sdk/ontology/objects/PruningBranch.ts",
+      "sha256": "29677e930ee90d3c8990f7a42b89208cccf8bb99dfe66b4e0f036bdcac44ddf2"
+    },
+    {
+      "path": "sdk/ontology/objects/RegraftRecord.ts",
+      "sha256": "91295eaef5326b7869a2f945c6d333d161012a94ba7ae8531f6465eb8d255d2e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
