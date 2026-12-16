@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace castVote {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    castAt: {
+      displayName: 'CastAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,22 +47,22 @@ export namespace castVote {
       nullable: false;
       type: 'string';
     };
-    memberId: {
-      displayName: 'MemberId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    signatureDigest: {
+      displayName: 'SignatureDigest';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    pruneId: {
-      displayName: 'PruneId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    signatureHash: {
-      displayName: 'SignatureHash';
-      multiplicity: false;
-      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -77,18 +89,22 @@ export namespace castVote {
       nullable: false;
       type: 'string';
     };
-    voteTimestamp: {
-      displayName: 'VoteTimestamp';
+    voterId: {
+      displayName: 'VoterId';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
   };
 
   /**
-   * A Council member casts a signed vote to approve or reject a proposed prune.
+   * Record a Council member's signed vote on a proposed prune or regraft action.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly castAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -97,11 +113,11 @@ export namespace castVote {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly memberId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly pruneId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly signatureHash?: ActionParam.PrimitiveType<'string'> | null;
+    readonly signatureDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -111,13 +127,13 @@ export namespace castVote {
 
     readonly voteId: ActionParam.PrimitiveType<'string'>;
 
-    readonly voteTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly voterId: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * A Council member casts a signed vote to approve or reject a proposed prune.
+     * Record a Council member's signed vote on a proposed prune or regraft action.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: castVote.Params,
@@ -132,29 +148,31 @@ export namespace castVote {
 }
 
 /**
- * A Council member casts a signed vote to approve or reject a proposed prune.
+ * Record a Council member's signed vote on a proposed prune or regraft action.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [castAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} memberId
- * @param {ActionParam.PrimitiveType<"string">} [pruneId]
- * @param {ActionParam.PrimitiveType<"string">} [signatureHash]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} signatureDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} voteChoice
  * @param {ActionParam.PrimitiveType<"string">} voteId
- * @param {ActionParam.PrimitiveType<"timestamp">} voteTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} voterId
  */
 export interface castVote extends ActionDefinition<castVote.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'castVote';
-    description: 'A Council member casts a signed vote to approve or reject a proposed prune.';
+    description: "Record a Council member's signed vote on a proposed prune or regraft action.";
     displayName: 'Cast Vote';
     modifiedEntities: {
       CouncilVote: {

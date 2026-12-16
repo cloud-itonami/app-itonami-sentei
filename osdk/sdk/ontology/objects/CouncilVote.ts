@@ -17,24 +17,38 @@ import type {
 
 export namespace CouncilVote {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'castAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'memberId'
-    | 'pruneId'
-    | 'signatureHash'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'signatureDigest'
     | 'updatedAt'
     | 'validationDigest'
     | 'voteChoice'
     | 'voteId'
-    | 'voteTimestamp';
+    | 'voterId';
 
   export interface Links {
-    readonly pruneRecord: $SingleLinkAccessor<PruneRecord>;
+    readonly pruneRecord: PruneRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CastAt'
+     */
+    readonly castAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -62,21 +76,21 @@ export namespace CouncilVote {
     /**
      *   property status: active
      *
-     *   display name: 'MemberId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly memberId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PruneId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly pruneId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignatureHash'
+     *   display name: 'SignatureDigest'
      */
-    readonly signatureHash: $PropType['string'] | undefined;
+    readonly signatureDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,9 +118,9 @@ export namespace CouncilVote {
     /**
      *   property status: active
      *
-     *   display name: 'VoteTimestamp'
+     *   display name: 'VoterId'
      */
-    readonly voteTimestamp: $PropType['timestamp'] | undefined;
+    readonly voterId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +151,7 @@ export interface CouncilVote extends $ObjectTypeDefinition {
     strictProps: CouncilVote.StrictProps;
     requiredProps: 'voteId';
     apiName: 'CouncilVote';
-    description: 'A signed vote by a Council member authorizing or rejecting a pruning action.';
+    description: 'A signed vote by a Council member on a proposed prune or regraft action, recorded on the append-only Datom log.';
     displayName: 'Council Vote';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,30 @@ export interface CouncilVote extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      pruneRecord: $ObjectMetadata.Link<PruneRecord, false>;
+      pruneRecord: $ObjectMetadata.Link<PruneRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'voteId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CastAt'
+       */
+      castAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,21 +211,21 @@ export interface CouncilVote extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MemberId'
+       *   display name: 'OntologyVerificationState'
        */
-      memberId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PruneId'
+       *   display name: 'RepositoryAnchorId'
        */
-      pruneId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignatureHash'
+       *   display name: 'SignatureDigest'
        */
-      signatureHash: $PropertyDef<'string', 'nullable', 'single'>;
+      signatureDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,9 +253,9 @@ export interface CouncilVote extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VoteTimestamp'
+       *   display name: 'VoterId'
        */
-      voteTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      voterId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.CouncilVote';
     status: 'ACTIVE';

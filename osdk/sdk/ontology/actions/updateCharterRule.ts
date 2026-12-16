@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateCharterRule {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    active: {
-      displayName: 'Active';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    branchId: {
-      displayName: 'BranchId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    charterRuleId: {
+      displayName: 'CharterRuleId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -47,16 +47,34 @@ export namespace updateCharterRule {
       nullable: false;
       type: 'string';
     };
-    lastModified: {
-      displayName: 'LastModified';
+    isActive: {
+      displayName: 'IsActive';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    lastModifiedAt: {
+      displayName: 'LastModifiedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    ruleId: {
-      displayName: 'RuleId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    pruneRecordId: {
+      displayName: 'PruneRecordId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     ruleText: {
@@ -65,11 +83,11 @@ export namespace updateCharterRule {
       nullable: false;
       type: 'string';
     };
-    severityWeight: {
-      displayName: 'SeverityWeight';
+    severity: {
+      displayName: 'Severity';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,12 @@ export namespace updateCharterRule {
   };
 
   /**
-   * Modifies the severity weight or activation status of a charter rule.
+   * Modify an existing charter rule's text, severity, or active status.
    */
   export interface Params {
-    readonly active: ActionParam.PrimitiveType<'boolean'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly branchId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly charterRuleId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +119,19 @@ export namespace updateCharterRule {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastModified?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly ruleId: ActionParam.PrimitiveType<'string'>;
+    readonly lastModifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly pruneRecordId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly ruleText: ActionParam.PrimitiveType<'string'>;
 
-    readonly severityWeight: ActionParam.PrimitiveType<'double'>;
+    readonly severity: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace updateCharterRule {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Modifies the severity weight or activation status of a charter rule.
+     * Modify an existing charter rule's text, severity, or active status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateCharterRule.Params,
@@ -132,29 +156,32 @@ export namespace updateCharterRule {
 }
 
 /**
- * Modifies the severity weight or activation status of a charter rule.
+ * Modify an existing charter rule's text, severity, or active status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} active
- * @param {ActionParam.PrimitiveType<"string">} [branchId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} charterRuleId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastModified]
- * @param {ActionParam.PrimitiveType<"string">} ruleId
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [pruneRecordId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} ruleText
- * @param {ActionParam.PrimitiveType<"double">} severityWeight
+ * @param {ActionParam.PrimitiveType<"string">} severity
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface updateCharterRule extends ActionDefinition<updateCharterRule.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateCharterRule';
-    description: 'Modifies the severity weight or activation status of a charter rule.';
+    description: "Modify an existing charter rule's text, severity, or active status.";
     displayName: 'Update Charter Rule';
     modifiedEntities: {
       CharterRule: {

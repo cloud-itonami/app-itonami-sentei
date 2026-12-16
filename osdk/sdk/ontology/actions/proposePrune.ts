@@ -17,6 +17,12 @@ export namespace proposePrune {
       nullable: true;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,32 +47,32 @@ export namespace proposePrune {
       nullable: false;
       type: 'string';
     };
-    historyPreserved: {
-      displayName: 'HistoryPreserved';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    pruneId: {
-      displayName: 'PruneId';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    pruneTimestamp: {
-      displayName: 'PruneTimestamp';
+    prunedAt: {
+      displayName: 'PrunedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    reversible: {
-      displayName: 'Reversible';
+    pruneRecordId: {
+      displayName: 'PruneRecordId';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
     };
-    signedBy: {
-      displayName: 'SignedBy';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetBranchId: {
+      displayName: 'TargetBranchId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -83,13 +89,27 @@ export namespace proposePrune {
       nullable: false;
       type: 'string';
     };
+    violatedRuleIds: {
+      displayName: 'ViolatedRuleIds';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    voteId: {
+      displayName: 'VoteId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
   };
 
   /**
-   * Council members propose a signed, reversible prune against a charter-violating branch after it has manifested.
+   * Propose a signed prune action against a charter-violating branch, requiring Council member authority.
    */
   export interface Params {
     readonly branchId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,25 +119,29 @@ export namespace proposePrune {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly historyPreserved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly pruneId: ActionParam.PrimitiveType<'string'>;
+    readonly prunedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly pruneTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly pruneRecordId: ActionParam.PrimitiveType<'string'>;
 
-    readonly reversible: ActionParam.PrimitiveType<'boolean'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly signedBy: ActionParam.PrimitiveType<'string'>;
+    readonly targetBranchId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly violatedRuleIds: ActionParam.PrimitiveType<'string'>;
+
+    readonly voteId?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Council members propose a signed, reversible prune against a charter-violating branch after it has manifested.
+     * Propose a signed prune action against a charter-violating branch, requiring Council member authority.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: proposePrune.Params,
@@ -132,29 +156,32 @@ export namespace proposePrune {
 }
 
 /**
- * Council members propose a signed, reversible prune against a charter-violating branch after it has manifested.
+ * Propose a signed prune action against a charter-violating branch, requiring Council member authority.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} [branchId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [historyPreserved]
- * @param {ActionParam.PrimitiveType<"string">} pruneId
- * @param {ActionParam.PrimitiveType<"timestamp">} pruneTimestamp
- * @param {ActionParam.PrimitiveType<"boolean">} reversible
- * @param {ActionParam.PrimitiveType<"string">} signedBy
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} prunedAt
+ * @param {ActionParam.PrimitiveType<"string">} pruneRecordId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetBranchId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} violatedRuleIds
+ * @param {ActionParam.PrimitiveType<"string">} [voteId]
  */
 export interface proposePrune extends ActionDefinition<proposePrune.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'proposePrune';
-    description: 'Council members propose a signed, reversible prune against a charter-violating branch after it has manifested.';
+    description: 'Propose a signed prune action against a charter-violating branch, requiring Council member authority.';
     displayName: 'Propose Prune';
     modifiedEntities: {
       PruneRecord: {

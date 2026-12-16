@@ -18,19 +18,23 @@ import type {
 export namespace DatomEntry {
   export type PropertyKeys =
     | 'appendedAt'
+    | 'branchId'
+    | 'branchRef'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'datomId'
     | 'egressPermitted'
+    | 'entryType'
     | 'executionMode'
     | 'governanceStatus'
-    | 'predicate'
-    | 'subject'
+    | 'ontologyVerificationState'
+    | 'payloadDigest'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'value';
+    | 'validationDigest';
 
   export interface Links {
-    readonly manifestedBranches: PruningBranch.ObjectSet;
+    readonly branch: $SingleLinkAccessor<PruningBranch>;
   }
 
   export interface Props {
@@ -40,6 +44,24 @@ export namespace DatomEntry {
      *   display name: 'AppendedAt'
      */
     readonly appendedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BranchId'
+     */
+    readonly branchId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BranchRef'
+     */
+    readonly branchRef: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,6 +83,12 @@ export namespace DatomEntry {
     /**
      *   property status: active
      *
+     *   display name: 'EntryType'
+     */
+    readonly entryType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,15 +101,21 @@ export namespace DatomEntry {
     /**
      *   property status: active
      *
-     *   display name: 'Predicate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly predicate: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Subject'
+     *   display name: 'PayloadDigest'
      */
-    readonly subject: $PropType['string'] | undefined;
+    readonly payloadDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,12 +128,6 @@ export namespace DatomEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Value'
-     */
-    readonly value: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +158,7 @@ export interface DatomEntry extends $ObjectTypeDefinition {
     strictProps: DatomEntry.StrictProps;
     requiredProps: 'datomId';
     apiName: 'DatomEntry';
-    description: "An append-only entry on the Datom log representing a fact about the organism's state.";
+    description: 'An immutable entry on the append-only Datom log representing a branch manifestation or governance event.';
     displayName: 'Datom Entry';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface DatomEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      manifestedBranches: $ObjectMetadata.Link<PruningBranch, true>;
+      branch: $ObjectMetadata.Link<PruningBranch, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'datomId';
@@ -157,6 +185,24 @@ export interface DatomEntry extends $ObjectTypeDefinition {
        *   display name: 'AppendedAt'
        */
       appendedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BranchId'
+       */
+      branchId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BranchRef'
+       */
+      branchRef: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,6 +224,12 @@ export interface DatomEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntryType'
+       */
+      entryType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,15 +242,21 @@ export interface DatomEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Predicate'
+       *   display name: 'OntologyVerificationState'
        */
-      predicate: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Subject'
+       *   display name: 'PayloadDigest'
        */
-      subject: $PropertyDef<'string', 'nullable', 'single'>;
+      payloadDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,12 +269,6 @@ export interface DatomEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Value'
-       */
-      value: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.DatomEntry';
     status: 'ACTIVE';
