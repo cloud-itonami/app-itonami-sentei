@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace executeRegraft {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,10 +41,16 @@ export namespace executeRegraft {
       nullable: false;
       type: 'string';
     };
-    healedBy: {
-      displayName: 'HealedBy';
+    healingDigest: {
+      displayName: 'HealingDigest';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     originalPruneId: {
@@ -47,29 +59,29 @@ export namespace executeRegraft {
       nullable: false;
       type: 'string';
     };
-    pruneId: {
-      displayName: 'PruneId';
+    pruneRecordId: {
+      displayName: 'PruneRecordId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    regraftId: {
-      displayName: 'RegraftId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    regraftTimestamp: {
-      displayName: 'RegraftTimestamp';
+    regraftedAt: {
+      displayName: 'RegraftedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    restored: {
-      displayName: 'Restored';
+    regraftRecordId: {
+      displayName: 'RegraftRecordId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +98,11 @@ export namespace executeRegraft {
   };
 
   /**
-   * Heals a mistaken prune by regrafting the branch back, preserving the full history (非終末論).
+   * Reverse a mistaken prune by executing a regraft, healing the organism without deleting history.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -97,17 +111,19 @@ export namespace executeRegraft {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly healedBy: ActionParam.PrimitiveType<'string'>;
+    readonly healingDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly originalPruneId: ActionParam.PrimitiveType<'string'>;
 
-    readonly pruneId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly pruneRecordId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly regraftId: ActionParam.PrimitiveType<'string'>;
+    readonly regraftedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly regraftTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly regraftRecordId: ActionParam.PrimitiveType<'string'>;
 
-    readonly restored?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace executeRegraft {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Heals a mistaken prune by regrafting the branch back, preserving the full history (非終末論).
+     * Reverse a mistaken prune by executing a regraft, healing the organism without deleting history.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: executeRegraft.Params,
@@ -132,29 +148,31 @@ export namespace executeRegraft {
 }
 
 /**
- * Heals a mistaken prune by regrafting the branch back, preserving the full history (非終末論).
+ * Reverse a mistaken prune by executing a regraft, healing the organism without deleting history.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} healedBy
+ * @param {ActionParam.PrimitiveType<"string">} healingDigest
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} originalPruneId
- * @param {ActionParam.PrimitiveType<"string">} [pruneId]
- * @param {ActionParam.PrimitiveType<"string">} regraftId
- * @param {ActionParam.PrimitiveType<"timestamp">} regraftTimestamp
- * @param {ActionParam.PrimitiveType<"boolean">} [restored]
+ * @param {ActionParam.PrimitiveType<"string">} [pruneRecordId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} regraftedAt
+ * @param {ActionParam.PrimitiveType<"string">} regraftRecordId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface executeRegraft extends ActionDefinition<executeRegraft.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'executeRegraft';
-    description: 'Heals a mistaken prune by regrafting the branch back, preserving the full history (非終末論).';
+    description: 'Reverse a mistaken prune by executing a regraft, healing the organism without deleting history.';
     displayName: 'Execute Regraft';
     modifiedEntities: {
       RegraftRecord: {

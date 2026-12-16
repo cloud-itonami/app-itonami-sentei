@@ -1,7 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PruningBranch } from './PruningBranch.js';
+import type { PruneRecord } from './PruneRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +19,41 @@ import type {
 
 export namespace CharterRule {
   export type PropertyKeys =
-    | 'active'
-    | 'branchId'
+    | 'canonicalTargetId'
+    | 'charterRuleId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastModified'
-    | 'ruleId'
+    | 'isActive'
+    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
+    | 'pruneRecordId'
+    | 'repositoryAnchorId'
     | 'ruleText'
-    | 'severityWeight'
+    | 'severity'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly violatingBranches: $SingleLinkAccessor<PruningBranch>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly pruneRecords: $SingleLinkAccessor<PruneRecord>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Active'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly active: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BranchId'
+     *   display name: 'CharterRuleId'
      */
-    readonly branchId: $PropType['string'] | undefined;
+    readonly charterRuleId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,15 +81,33 @@ export namespace CharterRule {
     /**
      *   property status: active
      *
-     *   display name: 'LastModified'
+     *   display name: 'IsActive'
      */
-    readonly lastModified: $PropType['timestamp'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'LastModifiedAt'
      */
-    readonly ruleId: $PropType['string'];
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PruneRecordId'
+     */
+    readonly pruneRecordId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +117,9 @@ export namespace CharterRule {
     /**
      *   property status: active
      *
-     *   display name: 'SeverityWeight'
+     *   display name: 'Severity'
      */
-    readonly severityWeight: $PropType['double'] | undefined;
+    readonly severity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +153,16 @@ export interface CharterRule extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CharterRule';
-  primaryKeyApiName: 'ruleId';
+  primaryKeyApiName: 'charterRuleId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CharterRule.ObjectSet;
     props: CharterRule.Props;
     linksType: CharterRule.Links;
     strictProps: CharterRule.StrictProps;
-    requiredProps: 'ruleId';
+    requiredProps: 'charterRuleId';
     apiName: 'CharterRule';
-    description: 'A rule in the organism charter that defines what constitutes a charter violation for pruning purposes.';
+    description: "A governance rule in the organism's charter that defines what constitutes a charter violation and triggers pruning eligibility.";
     displayName: 'Charter Rule';
     icon: {
       type: 'blueprint';
@@ -146,30 +171,32 @@ export interface CharterRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      violatingBranches: $ObjectMetadata.Link<PruningBranch, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      pruneRecords: $ObjectMetadata.Link<PruneRecord, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ruleId';
+    primaryKeyApiName: 'charterRuleId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Active'
+       *   display name: 'CanonicalTargetId'
        */
-      active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BranchId'
+       *   display name: 'CharterRuleId'
        */
-      branchId: $PropertyDef<'string', 'nullable', 'single'>;
+      charterRuleId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +224,33 @@ export interface CharterRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModified'
+       *   display name: 'IsActive'
        */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'LastModifiedAt'
        */
-      ruleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PruneRecordId'
+       */
+      pruneRecordId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +260,9 @@ export interface CharterRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SeverityWeight'
+       *   display name: 'Severity'
        */
-      severityWeight: $PropertyDef<'double', 'nullable', 'single'>;
+      severity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +278,7 @@ export interface CharterRule extends $ObjectTypeDefinition {
     };
     rid: 'ri.CharterRule';
     status: 'ACTIVE';
-    titleProperty: 'ruleId';
+    titleProperty: 'charterRuleId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +288,7 @@ export const CharterRule = {
   type: 'object',
   apiName: 'CharterRule',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ruleId',
+  primaryKeyApiName: 'charterRuleId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CharterRule',

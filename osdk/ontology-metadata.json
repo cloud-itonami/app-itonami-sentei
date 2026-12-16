@@ -2,7 +2,7 @@
   "actionTypes": {
     "append-datom": {
       "apiName": "append-datom",
-      "description": "Appends a new fact to the append-only Datom log, potentially manifesting a new branch.",
+      "description": "Append a new immutable entry to the append-only Datom log for a branch manifestation or governance event.",
       "displayName": "Append Datom",
       "operations": [
         {
@@ -17,6 +17,33 @@
           },
           "description": "",
           "displayName": "AppendedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "branchId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BranchId",
+          "required": false,
+          "typeClasses": []
+        },
+        "branchRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BranchRef",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -47,6 +74,15 @@
           "required": true,
           "typeClasses": []
         },
+        "entryType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntryType",
+          "required": true,
+          "typeClasses": []
+        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -109,22 +145,31 @@
             }
           }
         },
-        "predicate": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Predicate",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "payloadDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PayloadDigest",
           "required": true,
           "typeClasses": []
         },
-        "subject": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Subject",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -144,15 +189,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "value": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Value",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.append-datom",
@@ -160,7 +196,7 @@
     },
     "cast-vote": {
       "apiName": "cast-vote",
-      "description": "A Council member casts a signed vote to approve or reject a proposed prune.",
+      "description": "Record a Council member's signed vote on a proposed prune or regraft action.",
       "displayName": "Cast Vote",
       "operations": [
         {
@@ -169,6 +205,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "castAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CastAt",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -249,31 +303,31 @@
             }
           }
         },
-        "memberId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MemberId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "signatureDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SignatureDigest",
           "required": true,
-          "typeClasses": []
-        },
-        "pruneId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PruneId",
-          "required": false,
-          "typeClasses": []
-        },
-        "signatureHash": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SignatureHash",
-          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -312,12 +366,12 @@
           "required": true,
           "typeClasses": []
         },
-        "voteTimestamp": {
+        "voterId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "VoteTimestamp",
+          "displayName": "VoterId",
           "required": true,
           "typeClasses": []
         }
@@ -327,7 +381,7 @@
     },
     "execute-regraft": {
       "apiName": "execute-regraft",
-      "description": "Heals a mistaken prune by regrafting the branch back, preserving the full history (非終末論).",
+      "description": "Reverse a mistaken prune by executing a regraft, healing the organism without deleting history.",
       "displayName": "Execute Regraft",
       "operations": [
         {
@@ -336,6 +390,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -416,13 +479,22 @@
             }
           }
         },
-        "healedBy": {
+        "healingDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HealedBy",
+          "displayName": "HealingDigest",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "originalPruneId": {
@@ -434,39 +506,39 @@
           "required": true,
           "typeClasses": []
         },
-        "pruneId": {
+        "pruneRecordId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PruneId",
+          "displayName": "PruneRecordId",
           "required": false,
           "typeClasses": []
         },
-        "regraftId": {
+        "regraftRecordId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegraftId",
+          "displayName": "RegraftRecordId",
           "required": true,
           "typeClasses": []
         },
-        "regraftTimestamp": {
+        "regraftedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RegraftTimestamp",
+          "displayName": "RegraftedAt",
           "required": true,
           "typeClasses": []
         },
-        "restored": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Restored",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -494,7 +566,7 @@
     },
     "propose-prune": {
       "apiName": "propose-prune",
-      "description": "Council members propose a signed, reversible prune against a charter-violating branch after it has manifested.",
+      "description": "Propose a signed prune action against a charter-violating branch, requiring Council member authority.",
       "displayName": "Propose Prune",
       "operations": [
         {
@@ -509,6 +581,15 @@
           },
           "description": "",
           "displayName": "BranchId",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -592,48 +673,48 @@
             }
           }
         },
-        "historyPreserved": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "HistoryPreserved",
-          "required": false,
-          "typeClasses": []
-        },
-        "pruneId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PruneId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pruneRecordId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PruneRecordId",
           "required": true,
           "typeClasses": []
         },
-        "pruneTimestamp": {
+        "prunedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "PruneTimestamp",
+          "displayName": "PrunedAt",
           "required": true,
           "typeClasses": []
         },
-        "reversible": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Reversible",
-          "required": true,
-          "typeClasses": []
-        },
-        "signedBy": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SignedBy",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetBranchId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetBranchId",
           "required": true,
           "typeClasses": []
         },
@@ -654,6 +735,24 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "violatedRuleIds": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ViolatedRuleIds",
+          "required": true,
+          "typeClasses": []
+        },
+        "voteId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VoteId",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.propose-prune",
@@ -661,7 +760,7 @@
     },
     "update-charter-rule": {
       "apiName": "update-charter-rule",
-      "description": "Modifies the severity weight or activation status of a charter rule.",
+      "description": "Modify an existing charter rule's text, severity, or active status.",
       "displayName": "Update Charter Rule",
       "operations": [
         {
@@ -670,22 +769,22 @@
         }
       ],
       "parameters": {
-        "active": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Active",
-          "required": true,
-          "typeClasses": []
-        },
-        "branchId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BranchId",
+          "displayName": "CanonicalTargetId",
           "required": false,
+          "typeClasses": []
+        },
+        "charterRuleId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CharterRuleId",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -768,22 +867,49 @@
             }
           }
         },
-        "lastModified": {
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastModifiedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastModified",
+          "displayName": "LastModifiedAt",
           "required": false,
           "typeClasses": []
         },
-        "ruleId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RuleId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pruneRecordId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PruneRecordId",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "ruleText": {
@@ -795,12 +921,12 @@
           "required": true,
           "typeClasses": []
         },
-        "severityWeight": {
+        "severity": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SeverityWeight",
+          "displayName": "Severity",
           "required": true,
           "typeClasses": []
         },
@@ -829,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-sentei under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CharterRule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,12 +1066,30 @@
       },
       "linkTypes": [
         {
-          "apiName": "violatingBranches",
+          "apiName": "pruneRecords",
           "cardinality": "ONE",
-          "displayName": "violatingBranches",
-          "foreignKeyPropertyApiName": "branchId",
-          "linkTypeRid": "ri.PruningBranch.branch-violates-rule.CharterRule",
-          "objectTypeApiName": "PruningBranch",
+          "displayName": "pruneRecords",
+          "foreignKeyPropertyApiName": "pruneRecordId",
+          "linkTypeRid": "ri.PruneRecord.charter-rule-violations.CharterRule",
+          "objectTypeApiName": "PruneRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.sentei-pruning-council-to-repository-anchor.CharterRule",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.sentei-pruning-council-to-canonical-parent.CharterRule",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -961,7 +1097,7 @@
         "aliases": [],
         "apiName": "CharterRule",
         "datasources": [],
-        "description": "A rule in the organism charter that defines what constitutes a charter violation for pruning purposes.",
+        "description": "A governance rule in the organism's charter that defines what constitutes a charter violation and triggers pruning eligibility.",
         "displayName": "Charter Rule",
         "icon": {
           "color": "#2D72D2",
@@ -969,26 +1105,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "ruleId",
+        "primaryKey": "charterRuleId",
         "properties": {
-          "active": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "Active",
-            "rid": "ri.CharterRule.active",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CharterRule.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "branchId": {
+          "charterRuleId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BranchId",
-            "rid": "ri.CharterRule.branchId",
+            "displayName": "CharterRuleId",
+            "rid": "ri.CharterRule.charterRuleId",
             "status": {
               "type": "active"
             },
@@ -1043,24 +1179,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModified": {
+          "isActive": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "LastModified",
-            "rid": "ri.CharterRule.lastModified",
+            "displayName": "IsActive",
+            "rid": "ri.CharterRule.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ruleId": {
+          "lastModifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastModifiedAt",
+            "rid": "ri.CharterRule.lastModifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RuleId",
-            "rid": "ri.CharterRule.ruleId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CharterRule.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pruneRecordId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PruneRecordId",
+            "rid": "ri.CharterRule.pruneRecordId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CharterRule.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1079,12 +1251,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "severityWeight": {
+          "severity": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "SeverityWeight",
-            "rid": "ri.CharterRule.severityWeight",
+            "displayName": "Severity",
+            "rid": "ri.CharterRule.severity",
             "status": {
               "type": "active"
             },
@@ -1118,14 +1290,14 @@
         },
         "rid": "ri.CharterRule",
         "status": "ACTIVE",
-        "titleProperty": "ruleId"
+        "titleProperty": "charterRuleId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "CouncilVote": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1135,10 +1307,9 @@
       "linkTypes": [
         {
           "apiName": "pruneRecord",
-          "cardinality": "ONE",
+          "cardinality": "MANY",
           "displayName": "pruneRecord",
-          "foreignKeyPropertyApiName": "pruneId",
-          "linkTypeRid": "ri.PruneRecord.prune-has-vote.CouncilVote",
+          "linkTypeRid": "ri.CouncilVote.council-votes-on-prune.PruneRecord",
           "objectTypeApiName": "PruneRecord",
           "status": "ACTIVE"
         }
@@ -1147,7 +1318,7 @@
         "aliases": [],
         "apiName": "CouncilVote",
         "datasources": [],
-        "description": "A signed vote by a Council member authorizing or rejecting a pruning action.",
+        "description": "A signed vote by a Council member on a proposed prune or regraft action, recorded on the append-only Datom log.",
         "displayName": "Council Vote",
         "icon": {
           "color": "#2D72D2",
@@ -1157,6 +1328,30 @@
         "pluralDisplayName": "",
         "primaryKey": "voteId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CouncilVote.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "castAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CastAt",
+            "rid": "ri.CouncilVote.castAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1205,36 +1400,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "memberId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MemberId",
-            "rid": "ri.CouncilVote.memberId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CouncilVote.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pruneId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PruneId",
-            "rid": "ri.CouncilVote.pruneId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CouncilVote.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signatureHash": {
+          "signatureDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SignatureHash",
-            "rid": "ri.CouncilVote.signatureHash",
+            "displayName": "SignatureDigest",
+            "rid": "ri.CouncilVote.signatureDigest",
             "status": {
               "type": "active"
             },
@@ -1289,12 +1484,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "voteTimestamp": {
+          "voterId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "VoteTimestamp",
-            "rid": "ri.CouncilVote.voteTimestamp",
+            "displayName": "VoterId",
+            "rid": "ri.CouncilVote.voterId",
             "status": {
               "type": "active"
             },
@@ -1311,7 +1506,7 @@
     "DatomEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1320,10 +1515,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "manifestedBranches",
-          "cardinality": "MANY",
-          "displayName": "manifestedBranches",
-          "linkTypeRid": "ri.DatomEntry.datom-manifests-branch.PruningBranch",
+          "apiName": "branch",
+          "cardinality": "ONE",
+          "displayName": "branch",
+          "foreignKeyPropertyApiName": "branchId",
+          "linkTypeRid": "ri.PruningBranch.branch-datom-entries.DatomEntry",
           "objectTypeApiName": "PruningBranch",
           "status": "ACTIVE"
         }
@@ -1332,7 +1528,7 @@
         "aliases": [],
         "apiName": "DatomEntry",
         "datasources": [],
-        "description": "An append-only entry on the Datom log representing a fact about the organism's state.",
+        "description": "An immutable entry on the append-only Datom log representing a branch manifestation or governance event.",
         "displayName": "Datom Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1348,6 +1544,42 @@
             },
             "displayName": "AppendedAt",
             "rid": "ri.DatomEntry.appendedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "branchId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BranchId",
+            "rid": "ri.DatomEntry.branchId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "branchRef": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BranchRef",
+            "rid": "ri.DatomEntry.branchRef",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DatomEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1390,6 +1622,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entryType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntryType",
+            "rid": "ri.DatomEntry.entryType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1414,24 +1658,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "predicate": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Predicate",
-            "rid": "ri.DatomEntry.predicate",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DatomEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "subject": {
+          "payloadDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Subject",
-            "rid": "ri.DatomEntry.subject",
+            "displayName": "PayloadDigest",
+            "rid": "ri.DatomEntry.payloadDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DatomEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1461,18 +1717,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "value": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Value",
-            "rid": "ri.DatomEntry.value",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.DatomEntry",
@@ -1484,7 +1728,7 @@
     "PruneRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1493,28 +1737,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "prunedBranch",
-          "cardinality": "ONE",
-          "displayName": "prunedBranch",
-          "foreignKeyPropertyApiName": "branchId",
-          "linkTypeRid": "ri.PruningBranch.branch-has-prune.PruneRecord",
-          "objectTypeApiName": "PruningBranch",
+          "apiName": "violatedRules",
+          "cardinality": "MANY",
+          "displayName": "violatedRules",
+          "linkTypeRid": "ri.PruneRecord.charter-rule-violations.CharterRule",
+          "objectTypeApiName": "CharterRule",
           "status": "ACTIVE"
         },
         {
           "apiName": "votes",
-          "cardinality": "MANY",
+          "cardinality": "ONE",
           "displayName": "votes",
-          "linkTypeRid": "ri.PruneRecord.prune-has-vote.CouncilVote",
+          "foreignKeyPropertyApiName": "voteId",
+          "linkTypeRid": "ri.CouncilVote.council-votes-on-prune.PruneRecord",
           "objectTypeApiName": "CouncilVote",
           "status": "ACTIVE"
         },
         {
-          "apiName": "regrafts",
+          "apiName": "regraftRecords",
           "cardinality": "MANY",
-          "displayName": "regrafts",
-          "linkTypeRid": "ri.PruneRecord.prune-healed-by-regraft.RegraftRecord",
+          "displayName": "regraftRecords",
+          "linkTypeRid": "ri.PruneRecord.prune-regraft-history.RegraftRecord",
           "objectTypeApiName": "RegraftRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "branch",
+          "cardinality": "ONE",
+          "displayName": "branch",
+          "foreignKeyPropertyApiName": "branchId",
+          "linkTypeRid": "ri.PruningBranch.branch-prune-targets.PruneRecord",
+          "objectTypeApiName": "PruningBranch",
           "status": "ACTIVE"
         }
       ],
@@ -1522,7 +1775,7 @@
         "aliases": [],
         "apiName": "PruneRecord",
         "datasources": [],
-        "description": "An append-only, signed record of a pruning action applied to a branch, preserving full history (非終末論).",
+        "description": "A signed, reversible record of a pruning action applied to a charter-violating branch.",
         "displayName": "Prune Record",
         "icon": {
           "color": "#2D72D2",
@@ -1530,7 +1783,7 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "pruneId",
+        "primaryKey": "pruneRecordId",
         "properties": {
           "branchId": {
             "dataType": {
@@ -1538,6 +1791,18 @@
             },
             "displayName": "BranchId",
             "rid": "ri.PruneRecord.branchId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PruneRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1592,60 +1857,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "historyPreserved": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "HistoryPreserved",
-            "rid": "ri.PruneRecord.historyPreserved",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "pruneId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PruneId",
-            "rid": "ri.PruneRecord.pruneId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PruneRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pruneTimestamp": {
+          "pruneRecordId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PruneRecordId",
+            "rid": "ri.PruneRecord.pruneRecordId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "prunedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "PruneTimestamp",
-            "rid": "ri.PruneRecord.pruneTimestamp",
+            "displayName": "PrunedAt",
+            "rid": "ri.PruneRecord.prunedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reversible": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "Reversible",
-            "rid": "ri.PruneRecord.reversible",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "signedBy": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SignedBy",
-            "rid": "ri.PruneRecord.signedBy",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PruneRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetBranchId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetBranchId",
+            "rid": "ri.PruneRecord.targetBranchId",
             "status": {
               "type": "active"
             },
@@ -1675,18 +1940,42 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "violatedRuleIds": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ViolatedRuleIds",
+            "rid": "ri.PruneRecord.violatedRuleIds",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "voteId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VoteId",
+            "rid": "ri.PruneRecord.voteId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.PruneRecord",
         "status": "ACTIVE",
-        "titleProperty": "pruneId"
+        "titleProperty": "pruneRecordId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "PruningBranch": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1695,28 +1984,19 @@
       },
       "linkTypes": [
         {
+          "apiName": "datomEntries",
+          "cardinality": "MANY",
+          "displayName": "datomEntries",
+          "linkTypeRid": "ri.PruningBranch.branch-datom-entries.DatomEntry",
+          "objectTypeApiName": "DatomEntry",
+          "status": "ACTIVE"
+        },
+        {
           "apiName": "pruneRecords",
           "cardinality": "MANY",
           "displayName": "pruneRecords",
-          "linkTypeRid": "ri.PruningBranch.branch-has-prune.PruneRecord",
+          "linkTypeRid": "ri.PruningBranch.branch-prune-targets.PruneRecord",
           "objectTypeApiName": "PruneRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "violatedRules",
-          "cardinality": "MANY",
-          "displayName": "violatedRules",
-          "linkTypeRid": "ri.PruningBranch.branch-violates-rule.CharterRule",
-          "objectTypeApiName": "CharterRule",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "sourceDatom",
-          "cardinality": "ONE",
-          "displayName": "sourceDatom",
-          "foreignKeyPropertyApiName": "datomId",
-          "linkTypeRid": "ri.DatomEntry.datom-manifests-branch.PruningBranch",
-          "objectTypeApiName": "DatomEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1724,7 +2004,7 @@
         "aliases": [],
         "apiName": "PruningBranch",
         "datasources": [],
-        "description": "A branch manifesting on the append-only Datom log that may be subject to post-hoc pruning by the Council.",
+        "description": "A branch of the organism's growth tree that may be subject to post-hoc pruning by the Council.",
         "displayName": "Pruning Branch",
         "icon": {
           "color": "#2D72D2",
@@ -1746,12 +2026,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "charterCompliant": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "CharterCompliant",
-            "rid": "ri.PruningBranch.charterCompliant",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PruningBranch.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1764,18 +2044,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.PruningBranch.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "datomId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DatomId",
-            "rid": "ri.PruningBranch.datomId",
             "status": {
               "type": "active"
             },
@@ -1818,24 +2086,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "growthPath": {
+          "isPruned": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "GrowthPath",
-            "rid": "ri.PruningBranch.growthPath",
+            "displayName": "IsPruned",
+            "rid": "ri.PruningBranch.isPruned",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "manifestTimestamp": {
+          "manifestationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ManifestationDigest",
+            "rid": "ri.PruningBranch.manifestationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "manifestedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ManifestTimestamp",
-            "rid": "ri.PruningBranch.manifestTimestamp",
+            "displayName": "ManifestedAt",
+            "rid": "ri.PruningBranch.manifestedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PruningBranch.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PruningBranch.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rootRef": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RootRef",
+            "rid": "ri.PruningBranch.rootRef",
             "status": {
               "type": "active"
             },
@@ -1865,18 +2181,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "violationScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ViolationScore",
-            "rid": "ri.PruningBranch.violationScore",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.PruningBranch",
@@ -1888,7 +2192,7 @@
     "RegraftRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1897,11 +2201,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "healedPrune",
+          "apiName": "pruneRecord",
           "cardinality": "ONE",
-          "displayName": "healedPrune",
-          "foreignKeyPropertyApiName": "pruneId",
-          "linkTypeRid": "ri.PruneRecord.prune-healed-by-regraft.RegraftRecord",
+          "displayName": "pruneRecord",
+          "foreignKeyPropertyApiName": "pruneRecordId",
+          "linkTypeRid": "ri.PruneRecord.prune-regraft-history.RegraftRecord",
           "objectTypeApiName": "PruneRecord",
           "status": "ACTIVE"
         }
@@ -1910,7 +2214,7 @@
         "aliases": [],
         "apiName": "RegraftRecord",
         "datasources": [],
-        "description": "A record of a regraft action that heals a mistaken prune, restoring a previously cut branch.",
+        "description": "A record of a regraft action that reverses a mistaken prune, healing the organism without deleting history.",
         "displayName": "Regraft Record",
         "icon": {
           "color": "#2D72D2",
@@ -1918,8 +2222,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "regraftId",
+        "primaryKey": "regraftRecordId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RegraftRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1968,12 +2284,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "healedBy": {
+          "healingDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HealedBy",
-            "rid": "ri.RegraftRecord.healedBy",
+            "displayName": "HealingDigest",
+            "rid": "ri.RegraftRecord.healingDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RegraftRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1992,48 +2320,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pruneId": {
+          "pruneRecordId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PruneId",
-            "rid": "ri.RegraftRecord.pruneId",
+            "displayName": "PruneRecordId",
+            "rid": "ri.RegraftRecord.pruneRecordId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regraftId": {
+          "regraftRecordId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegraftId",
-            "rid": "ri.RegraftRecord.regraftId",
+            "displayName": "RegraftRecordId",
+            "rid": "ri.RegraftRecord.regraftRecordId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regraftTimestamp": {
+          "regraftedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RegraftTimestamp",
-            "rid": "ri.RegraftRecord.regraftTimestamp",
+            "displayName": "RegraftedAt",
+            "rid": "ri.RegraftRecord.regraftedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "restored": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "Restored",
-            "rid": "ri.RegraftRecord.restored",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RegraftRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2067,57 +2395,179 @@
         },
         "rid": "ri.RegraftRecord",
         "status": "ACTIVE",
-        "titleProperty": "regraftId"
+        "titleProperty": "regraftRecordId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "senteiPruningCouncilGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "senteiPruningCouncilGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.sentei-pruning-council-to-repository-anchor.CharterRule",
+          "objectTypeApiName": "CharterRule",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "senteiPruningCouncilDomainItems",
+          "cardinality": "MANY",
+          "displayName": "senteiPruningCouncilDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.sentei-pruning-council-to-canonical-parent.CharterRule",
+          "objectTypeApiName": "CharterRule",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiSentei",
-    "description": "Post-hoc governance pruning organ for the Tamaki artificial organism, where the Council transparently, signed, voted, and reversibly cuts back charter-violating branches after they manifest.",
+    "description": "Post-hoc governance pruning organ for the Tamaki artificial organism, where the Council proposes, votes, and reversibly prunes charter-violating branches from an append-only Datom log.",
     "displayName": "Sentei Pruning Council Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-sentei-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

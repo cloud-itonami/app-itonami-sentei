@@ -1,9 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PruneRecord } from './PruneRecord.js';
-import type { CharterRule } from './CharterRule.js';
 import type { DatomEntry } from './DatomEntry.js';
+import type { PruneRecord } from './PruneRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,22 +19,23 @@ import type {
 export namespace PruningBranch {
   export type PropertyKeys =
     | 'branchId'
-    | 'charterCompliant'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'datomId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'growthPath'
-    | 'manifestTimestamp'
+    | 'isPruned'
+    | 'manifestationDigest'
+    | 'manifestedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'rootRef'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'violationScore';
+    | 'validationDigest';
 
   export interface Links {
+    readonly datomEntries: DatomEntry.ObjectSet;
     readonly pruneRecords: PruneRecord.ObjectSet;
-    readonly sourceDatom: $SingleLinkAccessor<DatomEntry>;
-    readonly violatedRules: CharterRule.ObjectSet;
   }
 
   export interface Props {
@@ -48,21 +48,15 @@ export namespace PruningBranch {
     /**
      *   property status: active
      *
-     *   display name: 'CharterCompliant'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly charterCompliant: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DatomId'
-     */
-    readonly datomId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,15 +78,39 @@ export namespace PruningBranch {
     /**
      *   property status: active
      *
-     *   display name: 'GrowthPath'
+     *   display name: 'IsPruned'
      */
-    readonly growthPath: $PropType['string'] | undefined;
+    readonly isPruned: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManifestTimestamp'
+     *   display name: 'ManifestationDigest'
      */
-    readonly manifestTimestamp: $PropType['timestamp'] | undefined;
+    readonly manifestationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ManifestedAt'
+     */
+    readonly manifestedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootRef'
+     */
+    readonly rootRef: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -105,12 +123,6 @@ export namespace PruningBranch {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ViolationScore'
-     */
-    readonly violationScore: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -141,7 +153,7 @@ export interface PruningBranch extends $ObjectTypeDefinition {
     strictProps: PruningBranch.StrictProps;
     requiredProps: 'branchId';
     apiName: 'PruningBranch';
-    description: 'A branch manifesting on the append-only Datom log that may be subject to post-hoc pruning by the Council.';
+    description: "A branch of the organism's growth tree that may be subject to post-hoc pruning by the Council.";
     displayName: 'Pruning Branch';
     icon: {
       type: 'blueprint';
@@ -150,15 +162,14 @@ export interface PruningBranch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      datomEntries: $ObjectMetadata.Link<DatomEntry, true>;
       pruneRecords: $ObjectMetadata.Link<PruneRecord, true>;
-      sourceDatom: $ObjectMetadata.Link<DatomEntry, false>;
-      violatedRules: $ObjectMetadata.Link<CharterRule, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'branchId';
@@ -173,21 +184,15 @@ export interface PruningBranch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CharterCompliant'
+       *   display name: 'CanonicalTargetId'
        */
-      charterCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DatomId'
-       */
-      datomId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +214,39 @@ export interface PruningBranch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GrowthPath'
+       *   display name: 'IsPruned'
        */
-      growthPath: $PropertyDef<'string', 'nullable', 'single'>;
+      isPruned: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManifestTimestamp'
+       *   display name: 'ManifestationDigest'
        */
-      manifestTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      manifestationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ManifestedAt'
+       */
+      manifestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootRef'
+       */
+      rootRef: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,12 +259,6 @@ export interface PruningBranch extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ViolationScore'
-       */
-      violationScore: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.PruningBranch';
     status: 'ACTIVE';

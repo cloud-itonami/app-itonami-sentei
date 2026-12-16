@@ -1,9 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PruningBranch } from './PruningBranch.js';
+import type { CharterRule } from './CharterRule.js';
 import type { CouncilVote } from './CouncilVote.js';
 import type { RegraftRecord } from './RegraftRecord.js';
+import type { PruningBranch } from './PruningBranch.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,22 +21,26 @@ import type {
 export namespace PruneRecord {
   export type PropertyKeys =
     | 'branchId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'historyPreserved'
-    | 'pruneId'
-    | 'pruneTimestamp'
-    | 'reversible'
-    | 'signedBy'
+    | 'ontologyVerificationState'
+    | 'prunedAt'
+    | 'pruneRecordId'
+    | 'repositoryAnchorId'
+    | 'targetBranchId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'violatedRuleIds'
+    | 'voteId';
 
   export interface Links {
-    readonly prunedBranch: $SingleLinkAccessor<PruningBranch>;
-    readonly regrafts: RegraftRecord.ObjectSet;
-    readonly votes: CouncilVote.ObjectSet;
+    readonly branch: $SingleLinkAccessor<PruningBranch>;
+    readonly regraftRecords: RegraftRecord.ObjectSet;
+    readonly violatedRules: CharterRule.ObjectSet;
+    readonly votes: $SingleLinkAccessor<CouncilVote>;
   }
 
   export interface Props {
@@ -45,6 +50,12 @@ export namespace PruneRecord {
      *   display name: 'BranchId'
      */
     readonly branchId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,33 +83,33 @@ export namespace PruneRecord {
     /**
      *   property status: active
      *
-     *   display name: 'HistoryPreserved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly historyPreserved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PruneId'
+     *   display name: 'PrunedAt'
      */
-    readonly pruneId: $PropType['string'];
+    readonly prunedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PruneTimestamp'
+     *   display name: 'PruneRecordId'
      */
-    readonly pruneTimestamp: $PropType['timestamp'] | undefined;
+    readonly pruneRecordId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Reversible'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reversible: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignedBy'
+     *   display name: 'TargetBranchId'
      */
-    readonly signedBy: $PropType['string'] | undefined;
+    readonly targetBranchId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,6 +122,18 @@ export namespace PruneRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ViolatedRuleIds'
+     */
+    readonly violatedRuleIds: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VoteId'
+     */
+    readonly voteId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,16 +155,16 @@ export interface PruneRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PruneRecord';
-  primaryKeyApiName: 'pruneId';
+  primaryKeyApiName: 'pruneRecordId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PruneRecord.ObjectSet;
     props: PruneRecord.Props;
     linksType: PruneRecord.Links;
     strictProps: PruneRecord.StrictProps;
-    requiredProps: 'pruneId';
+    requiredProps: 'pruneRecordId';
     apiName: 'PruneRecord';
-    description: 'An append-only, signed record of a pruning action applied to a branch, preserving full history (非終末論).';
+    description: 'A signed, reversible record of a pruning action applied to a charter-violating branch.';
     displayName: 'Prune Record';
     icon: {
       type: 'blueprint';
@@ -150,18 +173,19 @@ export interface PruneRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      prunedBranch: $ObjectMetadata.Link<PruningBranch, false>;
-      regrafts: $ObjectMetadata.Link<RegraftRecord, true>;
-      votes: $ObjectMetadata.Link<CouncilVote, true>;
+      branch: $ObjectMetadata.Link<PruningBranch, false>;
+      regraftRecords: $ObjectMetadata.Link<RegraftRecord, true>;
+      violatedRules: $ObjectMetadata.Link<CharterRule, true>;
+      votes: $ObjectMetadata.Link<CouncilVote, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'pruneId';
+    primaryKeyApiName: 'pruneRecordId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -170,6 +194,12 @@ export interface PruneRecord extends $ObjectTypeDefinition {
        *   display name: 'BranchId'
        */
       branchId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,33 +227,33 @@ export interface PruneRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HistoryPreserved'
+       *   display name: 'OntologyVerificationState'
        */
-      historyPreserved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PruneId'
+       *   display name: 'PrunedAt'
        */
-      pruneId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      prunedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PruneTimestamp'
+       *   display name: 'PruneRecordId'
        */
-      pruneTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      pruneRecordId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Reversible'
+       *   display name: 'RepositoryAnchorId'
        */
-      reversible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignedBy'
+       *   display name: 'TargetBranchId'
        */
-      signedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      targetBranchId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,10 +266,22 @@ export interface PruneRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ViolatedRuleIds'
+       */
+      violatedRuleIds: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VoteId'
+       */
+      voteId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.PruneRecord';
     status: 'ACTIVE';
-    titleProperty: 'pruneId';
+    titleProperty: 'pruneRecordId';
     type: 'object';
     visibility: undefined;
   };
@@ -249,7 +291,7 @@ export const PruneRecord = {
   type: 'object',
   apiName: 'PruneRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'pruneId',
+  primaryKeyApiName: 'pruneRecordId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PruneRecord',

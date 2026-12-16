@@ -17,24 +17,32 @@ import type {
 
 export namespace RegraftRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'healedBy'
+    | 'healingDigest'
+    | 'ontologyVerificationState'
     | 'originalPruneId'
-    | 'pruneId'
-    | 'regraftId'
-    | 'regraftTimestamp'
-    | 'restored'
+    | 'pruneRecordId'
+    | 'regraftedAt'
+    | 'regraftRecordId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly healedPrune: $SingleLinkAccessor<PruneRecord>;
+    readonly pruneRecord: $SingleLinkAccessor<PruneRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,9 +70,15 @@ export namespace RegraftRecord {
     /**
      *   property status: active
      *
-     *   display name: 'HealedBy'
+     *   display name: 'HealingDigest'
      */
-    readonly healedBy: $PropType['string'] | undefined;
+    readonly healingDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +88,27 @@ export namespace RegraftRecord {
     /**
      *   property status: active
      *
-     *   display name: 'PruneId'
+     *   display name: 'PruneRecordId'
      */
-    readonly pruneId: $PropType['string'] | undefined;
+    readonly pruneRecordId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegraftId'
+     *   display name: 'RegraftedAt'
      */
-    readonly regraftId: $PropType['string'];
+    readonly regraftedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegraftTimestamp'
+     *   display name: 'RegraftRecordId'
      */
-    readonly regraftTimestamp: $PropType['timestamp'] | undefined;
+    readonly regraftRecordId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Restored'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly restored: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +142,16 @@ export interface RegraftRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'RegraftRecord';
-  primaryKeyApiName: 'regraftId';
+  primaryKeyApiName: 'regraftRecordId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: RegraftRecord.ObjectSet;
     props: RegraftRecord.Props;
     linksType: RegraftRecord.Links;
     strictProps: RegraftRecord.StrictProps;
-    requiredProps: 'regraftId';
+    requiredProps: 'regraftRecordId';
     apiName: 'RegraftRecord';
-    description: 'A record of a regraft action that heals a mistaken prune, restoring a previously cut branch.';
+    description: 'A record of a regraft action that reverses a mistaken prune, healing the organism without deleting history.';
     displayName: 'Regraft Record';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface RegraftRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      healedPrune: $ObjectMetadata.Link<PruneRecord, false>;
+      pruneRecord: $ObjectMetadata.Link<PruneRecord, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'regraftId';
+    primaryKeyApiName: 'regraftRecordId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,9 +205,15 @@ export interface RegraftRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HealedBy'
+       *   display name: 'HealingDigest'
        */
-      healedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      healingDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +223,27 @@ export interface RegraftRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PruneId'
+       *   display name: 'PruneRecordId'
        */
-      pruneId: $PropertyDef<'string', 'nullable', 'single'>;
+      pruneRecordId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegraftId'
+       *   display name: 'RegraftedAt'
        */
-      regraftId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      regraftedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegraftTimestamp'
+       *   display name: 'RegraftRecordId'
        */
-      regraftTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      regraftRecordId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Restored'
+       *   display name: 'RepositoryAnchorId'
        */
-      restored: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +259,7 @@ export interface RegraftRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.RegraftRecord';
     status: 'ACTIVE';
-    titleProperty: 'regraftId';
+    titleProperty: 'regraftRecordId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const RegraftRecord = {
   type: 'object',
   apiName: 'RegraftRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'regraftId',
+  primaryKeyApiName: 'regraftRecordId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.RegraftRecord',
